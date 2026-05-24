@@ -1,10 +1,18 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Stopwatch from './components/Stopwatch';
 import Timer from './components/Timer';
 
 function App() {
   const [activeTab, setActiveTab] = useState('stopwatch');
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <>
@@ -20,12 +28,24 @@ function App() {
 
           {/* Text Section */}
           <div className="text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-4 leading-tight">
+            <h1 className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-4 leading-tight">
               Understand the Value of Time
             </h1>
-            <p className="text-lg text-gray-700 font-semibold max-w-md">
+            <p className="text-lg text-gray-700 font-semibold max-w-md mb-4">
               Master your time with precision. Track, measure, and make every second count.
             </p>
+            {/* Real-time Clock */}
+            <div className="bg-white rounded-lg shadow-lg p-4 inline-block">
+              <p className="text-sm text-gray-600 font-semibold mb-2">Current Time</p>
+              <p className="text-3xl font-black text-blue-600">
+                {currentTime.toLocaleTimeString('en-US', { 
+                  hour: '2-digit', 
+                  minute: '2-digit', 
+                  second: '2-digit',
+                  hour12: true 
+                })}
+              </p>
+            </div>
           </div>
         </div>
       </div>
